@@ -26,6 +26,11 @@ export default defineConfig({
     viteSingleFile(),
     renameHtml(),
   ],
+  build: {
+    /* style.css is already minified by hand, and Lightning CSS moves font-variant-numeric before the font
+       shorthand that resets it */
+    cssMinify: false,
+  },
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],

@@ -5,7 +5,7 @@ import type { Ev } from "../lib/data.ts";
 import type { Domain } from "../lib/domains.ts";
 import { fmtKt, fmtYM, type Rich, richText } from "../lib/format.ts";
 import { clamp } from "../lib/math.ts";
-import { engine, resetEngineFor } from "./engine.ts";
+import { engine, resetEngineFor, resetMarks } from "./engine.ts";
 import {
   bounds,
   inRange,
@@ -208,4 +208,10 @@ export function connectFilter() {
   return useSettings.subscribe((s, prev) => {
     if (filterKeys.some((k) => s[k] !== prev[k])) filterPass();
   });
+}
+
+/* views call this after mounting new nodes, so the next pass writes every one of them */
+export function refreshMarks() {
+  resetMarks(useSettings.getState().data.set.ev.length);
+  filterPass();
 }

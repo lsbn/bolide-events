@@ -14,6 +14,8 @@ export type PlayMode = "keep" | "fade";
 
 /* the dataset and everything derived from it that the controls need */
 export type Data = {
+  /* changes with every dataset, so views that draw it can start afresh */
+  id: number;
   rows: Row[];
   meta: Meta;
   set: Dataset;
@@ -22,11 +24,13 @@ export type Data = {
   ePresets: Preset[];
   tPresets: Preset[];
 };
+let dataSeq = 0;
 export function makeData(rows: Row[], meta: Meta): Data {
   const set = buildDataset(rows),
     eDom = energyDomain(set.big.kt),
     tDom = timeDomain(set.first, set.last);
   return {
+    id: ++dataSeq,
     rows,
     meta,
     set,
