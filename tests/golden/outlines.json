@@ -1,0 +1,24 @@
+{
+ "landRings": {
+  "count": 1086,
+  "length": 752866,
+  "sha256": "54c9aa581fcdbb46b9a852b49f26d70b95f0ba214a1b4432e16ed0fcfb00b835"
+ },
+ "landFlat": {
+  "length": 309536,
+  "sha256": "9610a5332dadb5326c0f486a4a32f1181cf668a817c13e69dece4f72938ec48c"
+ },
+ "antRings": {
+  "count": 15,
+  "length": 11353,
+  "sha256": "19cb068810087919baa1d5bf7985ff062abab9768a8b63d515c0dfa5b2946977"
+ },
+ "antFlat": {
+  "length": 6230,
+  "sha256": "da13c38340466360af5ed4f72172d62d0d602cea261464e30759e55aa5b97910"
+ },
+ "antCapFlat": {
+  "length": 901,
+  "sha256": "6a9e18e7453444c5529bda81a719e4b955c1f000768664428796941a697caa7f"
+ }
+}

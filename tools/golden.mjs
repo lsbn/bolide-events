@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Writes tests/golden/*.json from the pure sections of the old src/app.js, run in a node:vm context.
 //   node tools/golden.mjs
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -270,6 +271,39 @@ const parse = {
   },
 };
 
+// the outlines as the old page built them from its CDN files, hashed: the paths run to hundreds of KB
+const vendor = (file) => read(`tests/reference/vendor/${file}`);
+vm.runInNewContext(vendor("echarts-world.js"), {
+  echarts: { registerMap: (_name, g) => (ctx.window = { __world: g }) },
+});
+const amCharts = {};
+vm.runInNewContext(
+  vendor("amcharts-worldLow.js").replace(/export default map;\s*$/, "this.map = map;"),
+  amCharts,
+);
+ctx.amCharts = { default: amCharts.map };
+const amChartsThen = between(
+  "import('https://cdn.jsdelivr.net/npm/@amcharts/amcharts5-geodata@5.1.6/worldLow.js').then(",
+  ").catch(()=>{});",
+).replace(/^import\('[^']+'\)\.then\(/, "");
+vm.runInContext(
+  between("const landRings=", "/* Antarctica: the ECharts outline omits it") +
+    "\nconst ant={rings:[],flat:'',capFlat:''},globeGeo={},draw={};const render=()=>{};" +
+    `(${amChartsThen})(this.amCharts);` +
+    "this.outlines={landRings,LAND_FLAT,ant};",
+  ctx,
+  { filename: "src/app.js (outlines)" },
+);
+const digest = (s) => ({ length: s.length, sha256: createHash("sha256").update(s).digest("hex") });
+const O = ctx.outlines;
+const outlines = {
+  landRings: { count: O.landRings.length, ...digest(JSON.stringify(O.landRings)) },
+  landFlat: digest(O.LAND_FLAT),
+  antRings: { count: O.ant.rings.length, ...digest(JSON.stringify(O.ant.rings)) },
+  antFlat: digest(O.ant.flat),
+  antCapFlat: digest(O.ant.capFlat),
+};
+
 const outDir = join(ROOT, "tests/golden");
 mkdirSync(outDir, { recursive: true });
 const write = (name, value) => {
@@ -286,6 +320,7 @@ write("freq.json", freq);
 write("format.json", format);
 write("domains.json", domains);
 write("parse.json", parse);
+write("outlines.json", outlines);
 write("geo.json", {
   H: L.H,
   ne: [

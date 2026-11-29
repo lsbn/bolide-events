@@ -10,7 +10,8 @@
     "lint:fix": "eslint --fix .",
     "test": "vitest",
     "test:e2e": "playwright test",
-    "golden": "node tools/golden.mjs"
+    "golden": "node tools/golden.mjs",
+    "geodata": "node tools/build-geodata.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "5.3.0",
