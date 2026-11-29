@@ -109,6 +109,11 @@ export function Credits() {
         <li>
           <b>Antarctica</b>{" "}
           <a href="https://www.npmjs.com/package/@amcharts/amcharts5-geodata">amCharts 5 geodata</a>
+          {" ("}
+          <a href="https://cdn.jsdelivr.net/npm/@amcharts/amcharts5-geodata@5.1.6/LICENSE">
+            licence
+          </a>
+          )
         </li>
         <li>
           <b>Globe</b> <a href="https://d3js.org/d3-geo">d3-geo</a>

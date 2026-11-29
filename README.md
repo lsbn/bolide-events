@@ -99,7 +99,7 @@ That's physically implausible for a natural meteoroid, so the reported velocitie
 - **Data:** [NASA JPL CNEOS Fireball and Bolide Data](https://cneos.jpl.nasa.gov/fireballs/)
 - **Reference curve:** Brown, Spalding, ReVelle, Tagliaferri and Worden, [“The flux of small near-Earth objects colliding with the Earth”](https://doi.org/10.1038/nature01238), Nature 420, 294–296 (2002)
 - **Country outlines:** the [Apache ECharts](https://echarts.apache.org/) 4.9.0 world map (Apache License 2.0)
-- **Antarctica outline:** [amCharts 5 geodata](https://www.npmjs.com/package/@amcharts/amcharts5-geodata) 5.1.6 (free amCharts licence)
+- **Antarctica outline:** [amCharts 5 geodata](https://www.npmjs.com/package/@amcharts/amcharts5-geodata) 5.1.6 (free amCharts licence, see [`src/data/LICENSE-amcharts`](src/data/LICENSE-amcharts))
 - **Globe projection:** [d3-geo](https://d3js.org/d3-geo) (ISC licence)
 - **Fonts:** Barlow and Barlow Condensed (SIL Open Font License 1.1), from [Fontsource](https://fontsource.org/)
 - **Event links:** Wikipedia
