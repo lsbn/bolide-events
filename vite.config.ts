@@ -1,5 +1,6 @@
 import babel from "@rolldown/plugin-babel";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import { readFileSync } from "node:fs";
 import type { Plugin } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 import { defineConfig } from "vitest/config";
@@ -17,12 +18,27 @@ const renameHtml = (): Plugin => ({
   },
 });
 
+/* Vite emits the icon as a separate file, which the single-file build can't have */
+const inlineFavicon = (): Plugin => ({
+  name: "inline-favicon",
+  apply: "build",
+  transformIndexHtml: {
+    order: "pre",
+    handler: (html) =>
+      html.replace(
+        'href="/src/favicon.svg"',
+        `href="data:image/svg+xml,${encodeURIComponent(readFileSync("src/favicon.svg", "utf8").trim())}"`,
+      ),
+  },
+});
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     fireballsData(),
+    inlineFavicon(),
     viteSingleFile(),
     renameHtml(),
   ],
