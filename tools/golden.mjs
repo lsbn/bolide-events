@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes tests/golden/*.json from the pure sections of the old src/app.js, run in a node:vm context.
+// Writes tests/golden/*.json from the pure sections of the old original/src/app.js, run in a node:vm context.
 //   node tools/golden.mjs
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -9,7 +9,7 @@ import vm from "node:vm";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
-const app = read("src/app.js");
+const app = read("original/src/app.js");
 const rows = JSON.parse(read("data/fireballs.json"));
 const apiSample = read("tests/fixtures/fireball-api.json");
 
@@ -44,7 +44,7 @@ vm.runInContext(
     "\nthis.lib={planar,ne,decodeRing,parseUTC,decYear,sunUp,unitVec,orbitOf,orbitPosAt,reliableOrbit,ORB,FREQ,countGE,brownRate," +
     "fmtKt,fmtDate,fmtDay,fmtYM,fmtLL,fmtEvery,wLink,energyDomain,timeDomain,parseApi,notableOf,H,SPHERE_FLAT,GRAT_FLAT};",
   ctx,
-  { filename: "src/app.js (sections)" },
+  { filename: "original/src/app.js (sections)" },
 );
 const L = ctx.lib;
 
@@ -292,7 +292,7 @@ vm.runInContext(
     `(${amChartsThen})(this.amCharts);` +
     "this.outlines={landRings,LAND_FLAT,ant};",
   ctx,
-  { filename: "src/app.js (outlines)" },
+  { filename: "original/src/app.js (outlines)" },
 );
 const digest = (s) => ({ length: s.length, sha256: createHash("sha256").update(s).digest("hex") });
 const O = ctx.outlines;

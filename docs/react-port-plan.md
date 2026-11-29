@@ -132,11 +132,11 @@ The code moves over nearly line for line, with types added. The golden Vitest te
 ## Phase 7: matching the reference, then cleanup
 
 1. Run Playwright against the new build. Fix differences until all screenshots and ARIA snapshots match, within a small tolerance.
-2. Delete `build.py`, `src/app.js` and the old `src/index.html`.
+2. Move the original files to `original/` at the repo root: `build.py`, `src/app.js`, `src/index.html` and `data/antarctica_sketch.json` are moved, and the files the new build still uses or has changed are copied there as first committed. `original/build.py` still builds the old page.
 3. Once the new build matches the reference and the golden tests pass, delete the port's test scaffolding:
    - `tests/reference/`
    - `tests/e2e/`, including its screenshots, ARIA snapshots and text snapshots, and `playwright.config.ts`
-   - `tools/golden.mjs`, which reads the deleted `src/app.js`
+   - `tools/golden.mjs`, which reads `original/src/app.js`
    - the `golden` and `test:e2e` scripts and the `@playwright/test` dependency
 
    `tests/golden/` and the Vitest golden tests stay, as unit tests for `src/lib/`. So does `tests/fixtures/fireball-api.json`, the input to the `parseApi` golden test.

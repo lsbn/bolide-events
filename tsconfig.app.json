@@ -24,6 +24,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "tests/unit"],
-  "exclude": ["src/app.js"]
+  "include": ["src", "tests/unit"]
 }

@@ -6,3 +6,4 @@ tests/fixtures
 tests/e2e/__snapshots__
 data
 src/data
+original

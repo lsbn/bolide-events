@@ -26,6 +26,8 @@ export default defineConfig({
     viteSingleFile(),
     renameHtml(),
   ],
+  /* the only page; the dependency scan would otherwise also crawl the old pages in original/ */
+  optimizeDeps: { entries: ["index.html"] },
   build: {
     /* style.css is already minified by hand, and Lightning CSS moves font-variant-numeric before the font
        shorthand that resets it */
