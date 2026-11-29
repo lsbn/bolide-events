@@ -109,7 +109,6 @@ export function Credits() {
         <li>
           <b>Antarctica</b>{" "}
           <a href="https://www.npmjs.com/package/@amcharts/amcharts5-geodata">amCharts 5 geodata</a>
-          , with a simplified fallback outline if it fails to load
         </li>
         <li>
           <b>Globe</b> <a href="https://d3js.org/d3-geo">d3-geo</a>
@@ -119,7 +118,8 @@ export function Credits() {
           article, another language is linked with its code
         </li>
         <li>
-          <b>Type</b> Barlow and Barlow Condensed, via Google Fonts
+          <b>Type</b> Barlow and Barlow Condensed, via{" "}
+          <a href="https://fontsource.org/">Fontsource</a>
         </li>
         <li>
           <b>Inspired by</b> the NASA/JPL{" "}
