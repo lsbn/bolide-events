@@ -1,5 +1,5 @@
 /* per-frame state: written by the imperative hooks and the animation loop, never rendered from directly */
-import type { Dataset } from "../lib/data.ts";
+import type { Dataset, Ev } from "../lib/data.ts";
 
 export type FxItem = {
   type: "ring" | "pop" | "oring" | "lab";
@@ -19,7 +19,9 @@ export const engine = {
   rot: [-40, -20, 0] as [number, number, number],
   globeZoom: 1,
   oz: { k: 1, tx: 0, ty: 0 },
+  /* a mouse is over the map; a pointer is down on it */
   hovering: false,
+  mapHeld: (): boolean => false,
 
   /* playhead in data years: A to B, the trail start lo, the next event to arrive (index into byYr) */
   pb: { A: 0, B: 0, p: 0, lo: 0, ci: 0, slowAt: -1e9 },
@@ -61,7 +63,14 @@ export const engine = {
   oDirty: true,
 
   /* set by the hooks that own these (animation loop, tooltip, effects layers) */
-  hooks: { wake: noop, hideTip: noop, tipStillShown: noop, clearFx: noop, orbFrame: noop },
+  hooks: {
+    wake: noop,
+    hideTip: noop,
+    tipStillShown: noop,
+    clearFx: noop,
+    orbFrame: noop,
+    spawn: noop as (e: Ev, i: number, now: number) => void,
+  },
 };
 export type Engine = typeof engine;
 

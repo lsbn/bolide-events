@@ -2,6 +2,7 @@
 import builtin from "virtual:fireballs";
 import { create } from "zustand";
 
+import { matches, REDUCED_MOTION } from "../hooks/useMediaQuery.ts";
 import { buildDataset, BUILTIN_META, type Dataset, type Meta, type Row } from "../lib/data.ts";
 import { type Domain, energyDomain, timeDomain } from "../lib/domains.ts";
 import { E_PRESETS, FULL, type Preset, presetsFor, type RangeState, T_PRESETS } from "./range.ts";
@@ -53,16 +54,13 @@ export type Settings = {
   data: Data;
 };
 
-const reduceMotion = () =>
-  typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 export const initialSettings = (data = makeData(builtin, BUILTIN_META)): Settings => ({
   tab: "map",
   view: "map",
   discScale: "log",
   tunguska: false,
   wikiOnly: false,
-  spin: !reduceMotion(),
+  spin: !matches(REDUCED_MOTION),
   reliableOnly: true,
   e: FULL,
   t: FULL,

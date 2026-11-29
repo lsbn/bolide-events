@@ -53,11 +53,14 @@ export default defineConfig([
     },
   },
   {
-    files: ["tests/**/*.ts", "tools/**/*.{js,mjs}", "*.config.{ts,js}"],
-    extends: [js.configs.recommended, prettierRecommended],
-    ...importSort,
+    files: ["tests/**/*.ts", "tools/**/*.{ts,js,mjs}", "*.config.{ts,js}"],
     languageOptions: {
       globals: globals.node,
     },
+  },
+  {
+    files: ["tools/**/*.{js,mjs}", "*.config.js"],
+    extends: [js.configs.recommended, prettierRecommended],
+    ...importSort,
   },
 ]);
