@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolide events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/</style>
+<script>window.echarts={registerMap:function(n,g){window.__world=g}};</script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+</head>
+<body>
+<main class="band">
+<h1>Bolide events</h1>
+<p class="dek">Each disc is a fireball (bolide) recorded by U.S. government sensors since 1988, the start of the public record. Size shows estimated impact energy; colour shows whether the Sun was up at that spot. Use the two sliders below the map to narrow the energy band and the time window, and the toggles to change disc sizing or add the 1908 Tunguska blast for scale. The second tab traces the objects back to their orbits around the Sun.</p>
+<ul class="figs">
+<li><b id="fCount">–</b><span>events shown</span></li>
+<li><b id="fShare">–</b><span id="fAllL">of all events recorded with a location</span></li>
+<li><b id="fBig">–</b><span id="fBigL">largest in range</span></li>
+</ul>
+
+<p class="sr" id="announce" aria-live="polite"></p>
+<div class="tabs" id="tabs" role="tablist" aria-label="View">
+<button type="button" role="tab" id="tabMap" data-t="map" aria-selected="true" aria-controls="map">Impact map</button>
+<button type="button" role="tab" id="tabOrb" data-t="orb" aria-selected="false" aria-controls="orbit" tabindex="-1">Where they came from</button>
+<button type="button" role="tab" id="tabFreq" data-t="freq" aria-selected="false" aria-controls="freq" tabindex="-1">How often</button>
+</div>
+<div class="map" id="map" data-tab="map" role="tabpanel" aria-labelledby="tabMap">
+<svg id="svg" role="img" aria-label="World map of fireball events"></svg>
+<div class="zbtns"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zReset" aria-label="Reset zoom" title="Reset zoom">⟲</button></div>
+<div class="tip" id="tip" role="status" inert aria-hidden="true"><button type="button" class="x" aria-label="Close">×</button><div id="tipBody"></div></div>
+<div class="pbdate" id="pbDate" hidden aria-live="off"></div>
+<div class="note" id="note">World outline could not load; events are still placed on the grid.</div>
+</div>
+<div class="map orbit" id="orbit" data-tab="orb" role="tabpanel" aria-labelledby="tabOrb" hidden>
+<svg id="osvg" role="img" aria-label="Orbits around the Sun of the objects behind the fireballs, seen from above the plane of Earth's orbit"></svg>
+<div class="zbtns"><button type="button" id="oIn" aria-label="Zoom in">+</button><button type="button" id="oOut" aria-label="Zoom out">−</button><button type="button" id="oReset" aria-label="Reset zoom" title="Reset zoom">⟲</button></div>
+</div>
+<div class="map freq" id="freq" data-tab="freq" role="tabpanel" aria-labelledby="tabFreq" hidden>
+<svg id="fsvg" role="img" tabindex="0" aria-label="How often impacts of each energy happen: the number of events a year at least as large as each energy, both axes logarithmic, with a fitted power law and the Brown et al. 2002 estimate. Use the arrow keys to read values."></svg>
+</div>
+<div class="pbar" role="group" aria-label="Playback">
+<button type="button" class="play" id="pbPlay">▶ Play</button>
+<button type="button" class="stop" id="pbStop" aria-label="Stop and restore the time window" title="Stop" hidden>■</button>
+<div class="seg" role="group" aria-label="Playback speed" id="pbSpeed"><span>Speed</span><button type="button" data-x="0.5" aria-pressed="false">½×</button><button type="button" data-x="1" aria-pressed="true">1×</button><button type="button" data-x="2" aria-pressed="false">2×</button><button type="button" data-x="4" aria-pressed="false">4×</button></div>
+<div class="seg" role="group" aria-label="Past events during playback" id="pbMode"><span>Past events</span><button type="button" data-m="keep" aria-pressed="true">Remain</button><button type="button" data-m="fade" aria-pressed="false">Fade out</button></div>
+</div>
+<div data-tab="map">
+<div class="legend">
+<span><i style="width:12px;height:12px;background:var(--day)"></i>Daytime</span>
+<span><i style="width:12px;height:12px;background:var(--night)"></i>Night-time</span>
+<span id="sizeLeg"></span>
+<span><i style="width:12px;height:12px;border:1.5px solid var(--ink)"></i>Has a Wikipedia article: click to open</span>
+<span id="mapHint">Scroll or pinch to zoom; drag to pan</span>
+</div>
+<div class="opts">
+<div class="seg" role="group" aria-label="Map view" id="viewSeg"><span>View</span><button type="button" data-v="map" aria-pressed="true">Flat map</button><button type="button" data-v="globe" aria-pressed="false">Globe</button></div>
+<button type="button" class="sw" id="spin" aria-pressed="true" hidden><i></i>Spin</button>
+<div class="seg" role="group" aria-label="Disc size scale" id="scale"><span>Disc size</span><button type="button" data-s="log" aria-pressed="true">Logarithmic</button><button type="button" data-s="lin" aria-pressed="false">Linear</button></div>
+<button type="button" class="sw" id="tung" aria-pressed="false"><i></i>Tunguska, 1908</button>
+<button type="button" class="sw" id="wonly" aria-pressed="false"><i></i>Only events with a Wikipedia article</button>
+</div>
+</div>
+<div data-tab="orb" hidden>
+<div class="legend olegend">
+<span><i class="sw-l apollo"></i>Apollo: crosses Earth’s orbit from outside</span>
+<span><i class="sw-l aten"></i>Aten: orbit mostly inside Earth’s</span>
+<span><i class="sw-l jfc"></i>Jupiter-family-like (Tisserand &lt; 3)</span>
+<span><i class="sw-l hyp dash"></i>Unbound: likely a measurement error</span>
+<span><i class="sw-l earth"></i>Earth’s orbit; dots mark where Earth was at each impact</span>
+<span>Scroll or pinch to zoom; drag to pan; point at an orbit for details</span>
+</div>
+<div class="opts">
+<p class="ocount"><b id="orbCount">–</b> <span id="orbOf"></span></p>
+<button type="button" class="sw" id="reliable" aria-pressed="true"><i></i>Only well-measured orbits</button>
+</div>
+<section class="skybox" aria-labelledby="skyh">
+<h2 id="skyh">Direction they arrived from</h2>
+<p class="dsrc">Each dot is where in the sky an object came from, seen from Earth before it was pulled in by Earth’s gravity, measured relative to the Sun. The centre is the direction Earth is travelling in its orbit; up and down are north and south of the plane of Earth’s orbit.</p>
+<div class="skywrap" id="skywrap"><svg id="sky" role="img" aria-label="Arrival directions of the objects relative to the Sun and Earth's motion"></svg></div>
+</section>
+</div>
+
+<div data-tab="freq" hidden>
+<div class="legend olegend">
+<span><i class="sw-l" style="--c:var(--night)"></i>Observed: shown events at least this large, per year</span>
+<span><i class="sw-l" style="--c:var(--day)"></i>Power law fitted to the shown events (dotted beyond the largest)</span>
+<span><i class="sw-l dash" style="--c:var(--mute)"></i>Brown et al. 2002: N = 3.7 E<sup>−0.9</sup> a year</span>
+<span><i style="width:10px;height:10px;border:1.5px solid var(--ink);border-radius:50%"></i>Has a Wikipedia article</span>
+<span>Point at the chart to read the rates</span>
+</div>
+<ul class="figs ffigs">
+<li><b id="fq1">–</b><span>1 kt or more, observed</span></li>
+<li><b id="fq10">–</b><span>10 kt or more, observed</span></li>
+<li><b id="fqC">–</b><span>Chelyabinsk-size (440 kt or more), fitted line</span></li>
+<li><b id="fqT">–</b><span>Tunguska-size (12 Mt or more), fitted line</span></li>
+</ul>
+<p class="ocount fnote" id="fNote"></p>
+<details class="ftable" id="fTabWrap"><summary>Show as a table</summary><div class="ftscroll"><table id="fTab"></table></div></details>
+</div>
+
+<div class="ctls">
+<section class="ctl" aria-labelledby="eh">
+<div class="ctlhead"><h2 id="eh">Impact energy</h2><div class="readout" id="eRead"></div></div>
+<div class="hist" id="eHist" aria-hidden="true"></div>
+<div class="range"><div class="rail"></div><div class="fill" id="eFill"></div>
+<input type="range" id="eLo" min="0" max="1000" value="0" aria-label="Minimum impact energy">
+<input type="range" id="eHi" min="0" max="1000" value="1000" aria-label="Maximum impact energy"></div>
+<div class="ticks" id="eTicks"></div>
+<div class="presets" id="ePre">
+<button type="button" data-r="min,max">All</button>
+<button type="button" data-r="min,1">Under 1 kt</button>
+<button type="button" data-r="1,max">1 kt and up</button>
+<button type="button" data-r="10,max">10 kt and up</button>
+</div>
+</section>
+
+<section class="ctl" aria-labelledby="th">
+<div class="ctlhead"><h2 id="th">Time window</h2><div class="readout" id="tRead"></div></div>
+<div class="hist t" id="tHist" aria-hidden="true"></div>
+<div class="range"><div class="rail"></div><div class="fill" id="tFill"></div>
+<input type="range" id="tLo" min="0" max="1000" value="0" aria-label="Start of time window">
+<input type="range" id="tHi" min="0" max="1000" value="1000" aria-label="End of time window"></div>
+<div class="ticks" id="tTicks"></div>
+<div class="presets" id="tPre">
+<button type="button" data-r="min,max">All years</button>
+<button type="button" data-r="1994,2014">1994–2013, as in the JPL map</button>
+<button type="button" data-r="last10,max">Last 10 years</button>
+</div>
+</section>
+</div>
+
+<section class="ctl data" aria-labelledby="dh">
+<div class="ctlhead"><h2 id="dh">Data</h2><div class="readout" id="dataRead"></div></div>
+<p class="dsrc">Now showing: <span id="dataSrc"></span>. NASA adds events irregularly, usually weeks after they happen, and sometimes revises older ones.</p>
+<div class="row2 dl"><button type="button" class="btn" id="dlBtn" hidden>Download shown events as JSON</button><span id="dlMsg" class="m" role="status"></span></div>
+<details class="refresh">
+<summary>Refresh data</summary>
+<p>This page can’t contact NASA directly, so the refresh takes two steps:</p>
+<ol>
+<li><a id="apiLink" href="#" target="_blank" rel="noopener">Open the latest data from NASA ↗</a> in a new tab.</li>
+<li>Save that tab (Ctrl+S or Cmd+S) and drop the file here, or select all of its text, copy it, and paste it below.</li>
+</ol>
+<div class="drop" id="drop">
+<label class="btn">Choose saved file<input type="file" id="fileIn" accept=".json,.api,.txt,application/json,text/plain"></label>
+<span class="m">or drop it anywhere in this box</span>
+<textarea id="paste" rows="3" placeholder="…or paste the JSON text here" aria-label="Paste NASA API response"></textarea>
+<div class="row2"><button type="button" class="btn" id="pasteGo">Load pasted data</button><button type="button" class="btn ghost" id="resetData" hidden>Back to built-in data</button></div>
+</div>
+<p id="dataMsg" role="status"></p>
+</details>
+</section>
+
+<footer class="src" aria-labelledby="notesH">
+<h2 id="notesH">Notes</h2>
+<div class="notes">
+<section><h3>The record</h3>
+<p>Currently loaded: <span id="dataNote"></span>.</p>
+<p>The record begins in 1988 and is thin before 1994, so the early years undercount.</p>
+<p>Impact energy is the estimated total, in kilotons of TNT; radiated energy is the light the sensors saw. For scale, the Hiroshima bomb was about 15 kt.</p></section>
+<section><h3>Impact map</h3>
+<p>Day or night comes from the Sun’s elevation at each event’s time and place.</p>
+<p>Logarithmic sizing grows the disc radius with the logarithm of energy; linear sizing makes disc area proportional to energy.</p>
+<p>The flat map uses the Natural Earth projection; the globe is an orthographic projection.</p>
+<p>Tunguska (30 June 1908, 60.90°N 101.91°E, about 00:14 UTC) predates the sensor record. Its energy is estimated at 3 to 30 Mt, most often 10 to 15, and it is drawn at 12 Mt. It is not counted in the figures and ignores the sliders.</p></section>
+<section><h3>Playback</h3>
+<p>Time moves at half a year per second at 1×, slowing briefly at events with a Wikipedia article.</p>
+<p>With “Fade out”, events disappear a year after they happen; with “Remain” they stay, dimming after a year.</p>
+<p>In the origin view each object travels along its orbit for the four months before it arrives.</p></section>
+<section><h3>Where they came from</h3>
+<p>Orbits use the entry velocity NASA reports for 359 of the events. It is converted from Earth’s rotating frame to a fixed one, traced back out of Earth’s gravity, and added to Earth’s orbital velocity on that date. The planets use mean orbital elements.</p>
+<p>Studies of the CNEOS data find directions reliable mainly after late 2017 or above about 0.45 kt, so other orbits are hidden unless you turn off “Only well-measured orbits”.</p></section>
+<section><h3>How often</h3>
+<p>For each energy, the chart counts the shown events at least that large and divides by the length of the time window. It follows the energy and time sliders.</p>
+<p>The fitted line is a maximum-likelihood power law over the shown events of 0.5 kt or more. Below that the sensors miss more and more events, which is why the observed curve flattens at small energies.</p>
+<p>The Chelyabinsk and Tunguska figures extrapolate the line beyond most of the data; later studies suggest the largest impacts may be somewhat more common than a single power law predicts.</p></section>
+</div>
+<h2>Credits</h2>
+<ul class="credits">
+<li><b>Data</b> <a href="https://cneos.jpl.nasa.gov/fireballs/">NASA JPL CNEOS Fireball and Bolide Data</a></li>
+<li><b>Reference curve</b> Brown, Spalding, ReVelle, Tagliaferri and Worden, <a href="https://doi.org/10.1038/nature01238">“The flux of small near-Earth objects colliding with the Earth”</a>, Nature 420, 294–296 (2002)</li>
+<li><b>Country outlines</b> <a href="https://echarts.apache.org/">Apache ECharts</a> world map</li>
+<li><b>Antarctica</b> <a href="https://www.npmjs.com/package/@amcharts/amcharts5-geodata">amCharts 5 geodata</a>, with a simplified fallback outline if it fails to load</li>
+<li><b>Globe</b> <a href="https://d3js.org/d3-geo">d3-geo</a></li>
+<li><b>Event links</b> Wikipedia, checked on 28 Nov 2026; where an event has no English article, another language is linked with its code</li>
+<li><b>Type</b> Barlow and Barlow Condensed, via Google Fonts</li>
+<li><b>Inspired by</b> the NASA/JPL <a href="https://en.wikipedia.org/wiki/File:SmallAsteroidImpacts-Frequency-Bolide-20141114.jpg">“Small Asteroid Impacts 1994–2013”</a> map</li>
+</ul>
+</footer>
+</main>
+
+<script>
+/*__JS__*/</script>
+</body>
+</html>
