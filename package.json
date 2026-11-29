@@ -1,6 +1,7 @@
 {
   "name": "bolide-events",
   "private": true,
+  "license": "WTFPL",
   "type": "module",
   "scripts": {
     "dev": "vite",
