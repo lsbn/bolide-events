@@ -9,8 +9,6 @@
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "test": "vitest",
-    "test:e2e": "playwright test",
-    "golden": "node tools/golden.mjs",
     "geodata": "node tools/build-geodata.mjs"
   },
   "dependencies": {
@@ -25,7 +23,6 @@
   "devDependencies": {
     "@babel/core": "7.29.13",
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.65.1",
     "@rolldown/plugin-babel": "0.3.1",
     "@types/babel__core": "7.20.5",
     "@types/d3-geo": "3.1.1",

@@ -33,7 +33,7 @@ const unusedVars = {
 };
 
 export default defineConfig([
-  globalIgnores(["dist", "original", "tests/reference", "test-results", "playwright-report"]),
+  globalIgnores(["dist", "original"]),
   {
     files: ["**/*.{ts,tsx}"],
     extends: [

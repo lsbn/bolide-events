@@ -18,7 +18,7 @@ test("a saved NASA API response", () => {
   expect(parseApi(sample)).toEqual(golden.sample);
 });
 
-/* the same rows as tools/golden.mjs: signs, rounding, partial velocities, and rows to skip */
+/* the edge-case rows behind golden.edgeRows: signs, rounding, partial velocities, and rows to skip */
 test("edge-case rows", () => {
   const data = [
     ["2001-02-03 04:05:06", "1.5", "0.2", "10.04", "S", "20.06", "W", null, null, null, null, null],
