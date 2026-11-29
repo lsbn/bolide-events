@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import builtin from "virtual:fireballs";
 
 import { API, STORE_KEY } from "../lib/constants.ts";
@@ -42,31 +42,21 @@ function loadText(txt: string): Msg {
   }
 }
 
-/* download the events currently shown, in NASA's layout so the file can be loaded back */
-function useDownloads() {
-  const [dl, setDl] = useState<Downloads | null>(null);
-  useEffect(() => {
-    let live = true;
-    (async () => {
-      try {
-        const d = await window.claude?.use?.("downloads");
-        if (live && d) setDl(d);
-      } catch (_err) {
-        /* not in a host that can save files */
-      }
-    })();
-    return () => {
-      live = false;
-    };
-  }, []);
-  return [dl, setDl] as const;
+function saveBlob(filename: string, data: string) {
+  const url = URL.createObjectURL(new Blob([data], { type: "application/json" })),
+    a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
+/* download the events currently shown, in NASA's layout so the file can be loaded back */
 function DownloadRow() {
-  const [dl, setDl] = useDownloads();
-  const [msg, setMsg] = useState("");
   const n = useSnapshot((s) => s.n);
-  const save = async () => {
+  const save = () => {
     const { shown, shownDesc } = useSnapshot.getState(),
       meta = useSettings.getState().data.meta;
     const F = [
@@ -107,40 +97,13 @@ function DownloadRow() {
     };
     const d = new Date(),
       stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    setMsg("");
-    try {
-      await dl!.save({
-        filename: `bolide-events-${stamp}-${rows.length}.json`,
-        data: JSON.stringify(body, null, 1),
-      });
-      setMsg("Saved.");
-    } catch (err) {
-      const c = (err as { code?: string } | null)?.code;
-      setMsg(
-        c === "declined"
-          ? "Download cancelled."
-          : c === "rate_limited"
-            ? "A download prompt is already open; try again in a moment."
-            : c === "host_unavailable"
-              ? "This app can’t save files; open the page in a browser to download."
-              : "Downloads aren’t available here.",
-      );
-      if (
-        ["unavailable", "not_granted", "capability_disabled", "capability_removed"].includes(
-          c ?? "",
-        )
-      )
-        setDl(null);
-    }
+    saveBlob(`bolide-events-${stamp}-${rows.length}.json`, JSON.stringify(body, null, 1));
   };
   return (
     <div className="row2 dl">
-      <button type="button" className="btn" id="dlBtn" hidden={!dl} disabled={!n} onClick={save}>
+      <button type="button" className="btn" id="dlBtn" disabled={!n} onClick={save}>
         {`Download ${n.toLocaleString("en")} shown event${n === 1 ? "" : "s"} as JSON`}
       </button>
-      <span id="dlMsg" className="m" role="status">
-        {msg}
-      </span>
     </div>
   );
 }
