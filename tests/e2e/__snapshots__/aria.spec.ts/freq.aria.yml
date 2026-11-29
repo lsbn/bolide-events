@@ -1,0 +1,119 @@
+- main:
+  - heading "Bolide events" [level=1]
+  - paragraph: /Each disc is a fireball \(bolide\) recorded by U\.S\. government sensors since \d+, the start of the public record\. Size shows estimated impact energy; colour shows whether the Sun was up at that spot\. Use the two sliders below the map to narrow the energy band and the time window, and the toggles to change disc sizing or add the \d+ Tunguska blast for scale\. The second tab traces the objects back to their orbits around the Sun\./
+  - list:
+    - listitem: /\d+ events shown/
+    - listitem: /\d+% of all \d+ recorded with a location/
+    - listitem: /\d+ kt largest in range, \d+/
+  - paragraph: /\d+ events shown, largest \d+ kilotons\./
+  - tablist "View":
+    - tab "Impact map"
+    - tab "Where they came from"
+    - tab "How often" [selected]
+  - tabpanel "How often":
+    - 'img /How often impacts of each energy happen: the number of events a year at least as large as each energy, both axes logarithmic, with a fitted power law and the Brown et al\. \d+ estimate\. Use the arrow keys to read values\./': /0\.1 kt 1 kt \d+ kt \d+ kt 1 Mt \d+ Mt \d+ a year \d+ a year 1 a year 1 per \d+ yr 1 per \d+ yr 1 per \d+,\d+ yr 1 per \d+,\d+ yr Hiroshima Chelyabinsk Tunguska How often an event at least this large happens Impact energy, kilotons of TNT \(both axes logarithmic\) Observed Fitted line Brown et al\. \d+/
+  - group "Playback":
+    - button "Play through time": ▶ Play
+    - group "Playback speed":
+      - text: Speed
+      - button "½×"
+      - button "1×" [pressed]
+      - button "2×"
+      - button "4×"
+    - group "Past events during playback":
+      - text: ""
+      - button "Remain" [pressed]
+      - button "Fade out"
+  - text: "/Observed: shown events at least this large, per year Power law fitted to the shown events \\(dotted beyond the largest\\) Brown et al\\. \\d+: N = 3\\.7 E/"
+  - superscript: −0.9
+  - text: a year Has a Wikipedia article Point at the chart to read the rates
+  - list:
+    - listitem: about every 4 months 1 kt or more, observed
+    - listitem: /about every 3\.2 years \d+ kt or more, observed/
+    - listitem: /about every \d+ years Chelyabinsk-size \(\d+ kt or more\), fitted line/
+    - listitem: /about every \d+,\d+ years Tunguska-size \(\d+ Mt or more\), fitted line/
+  - paragraph:
+    - text: "/Rates are the shown events divided by the length of the time window: \\d+ years \\(Apr \\d+ to Oct \\d+\\)\\. The fitted line is a power law matched to the \\d+ shown events of 0\\.5 kt or more: about 2\\.9 E/"
+    - superscript: /−\d+\.\d+/
+    - text: a year, against Brown et al.’s 3.7 E
+    - superscript: /−\d+\.\d+/
+    - text: .
+  - group: Show as a table
+  - region "Impact energy":
+    - heading "Impact energy" [level=2]
+    - text: All energies
+    - slider "Minimum impact energy": "0"
+    - slider "Maximum impact energy": /\d+/
+    - text: /\d+\.\d+ 0\.1 0\.5 1 5 \d+ \d+ \d+ \d+ kt/
+    - button "All" [pressed]
+    - button "Under 1 kt"
+    - button "1 kt and up"
+    - button /\d+ kt and up/
+  - region "Time window":
+    - heading "Time window" [level=2]
+    - text: /Apr \d+ to Oct \d+/
+    - slider "Start of time window": "0"
+    - slider "End of time window": /\d+/
+    - text: /\d+ \d+ \d+ \d+ \d+ \d+ \d+ \d+/
+    - button "All years" [pressed]
+    - button /\d+–\d+, as in the JPL map/
+    - button /Last \d+ years/
+  - region "Data":
+    - heading "Data" [level=2]
+    - text: /\d+ events · latest 4 Oct \d+/
+    - paragraph: "/Now showing: built-in snapshot, NASA API pulled \\d+ Nov \\d+\\. NASA adds events irregularly, usually weeks after they happen, and sometimes revises older ones\\./"
+    - status
+    - group: Refresh data
+  - heading "Notes" [level=2]
+  - heading "The record" [level=3]
+  - paragraph: "/Currently loaded: \\d+ events with a reported location, \\d+ Apr \\d+ to 4 Oct \\d+; built-in snapshot, NASA API pulled \\d+ Nov \\d+\\./"
+  - paragraph: /The record begins in \d+ and is thin before \d+, so the early years undercount\./
+  - paragraph: /Impact energy is the estimated total, in kilotons of TNT; radiated energy is the light the sensors saw\. For scale, the Hiroshima bomb was about \d+ kt\./
+  - heading "Impact map" [level=3]
+  - paragraph: Day or night comes from the Sun’s elevation at each event’s time and place.
+  - paragraph: Logarithmic sizing grows the disc radius with the logarithm of energy; linear sizing makes disc area proportional to energy.
+  - paragraph: The flat map uses the Natural Earth projection; the globe is an orthographic projection.
+  - paragraph: /Tunguska \(\d+ June \d+, \d+\.\d+°N \d+\.\d+°E, about \d+:\d+ UTC\) predates the sensor record\. Its energy is estimated at 3 to \d+ Mt, most often \d+ to \d+, and it is drawn at \d+ Mt\. It is not counted in the figures and ignores the sliders\./
+  - heading "Playback" [level=3]
+  - paragraph: Time moves at half a year per second at 1×, slowing briefly at events with a Wikipedia article.
+  - paragraph: With “Fade out”, events disappear a year after they happen; with “Remain” they stay, dimming after a year.
+  - paragraph: In the origin view each object travels along its orbit for the four months before it arrives.
+  - heading "Where they came from" [level=3]
+  - paragraph: /Orbits use the entry velocity NASA reports for \d+ of the events\. It is converted from Earth’s rotating frame to a fixed one, traced back out of Earth’s gravity, and added to Earth’s orbital velocity on that date\. The planets use mean orbital elements\./
+  - paragraph: /Studies of the CNEOS data find directions reliable mainly after late \d+ or above about \d+\.\d+ kt, so other orbits are hidden unless you turn off “Only well-measured orbits”\./
+  - heading "How often" [level=3]
+  - paragraph: For each energy, the chart counts the shown events at least that large and divides by the length of the time window. It follows the energy and time sliders.
+  - paragraph: The fitted line is a maximum-likelihood power law over the shown events of 0.5 kt or more. Below that the sensors miss more and more events, which is why the observed curve flattens at small energies.
+  - paragraph: The Chelyabinsk and Tunguska figures extrapolate the line beyond most of the data; later studies suggest the largest impacts may be somewhat more common than a single power law predicts.
+  - heading "Credits" [level=2]
+  - list:
+    - listitem:
+      - text: Data
+      - link "NASA JPL CNEOS Fireball and Bolide Data":
+        - /url: https://cneos.jpl.nasa.gov/fireballs/
+    - listitem:
+      - text: Reference curve Brown, Spalding, ReVelle, Tagliaferri and Worden,
+      - link "“The flux of small near-Earth objects colliding with the Earth”":
+        - /url: https://doi.org/10.1038/nature01238
+      - text: /, Nature \d+, \d+–\d+ \(\d+\)/
+    - listitem:
+      - text: Country outlines
+      - link "Apache ECharts":
+        - /url: https://echarts.apache.org/
+      - text: world map
+    - listitem:
+      - text: Antarctica
+      - link "amCharts 5 geodata":
+        - /url: https://www.npmjs.com/package/@amcharts/amcharts5-geodata
+      - text: ", with a simplified fallback outline if it fails to load"
+    - listitem:
+      - text: Globe
+      - link "d3-geo":
+        - /url: https://d3js.org/d3-geo
+    - listitem: /Event links Wikipedia, checked on \d+ Nov \d+; where an event has no English article, another language is linked with its code/
+    - listitem: Type Barlow and Barlow Condensed, via Google Fonts
+    - listitem:
+      - text: Inspired by the NASA/JPL
+      - link /“Small Asteroid Impacts \d+–\d+”/:
+        - /url: https://en.wikipedia.org/wiki/File:SmallAsteroidImpacts-Frequency-Bolide-20141114.jpg
+      - text: map

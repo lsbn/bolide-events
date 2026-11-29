@@ -1,0 +1,267 @@
+{
+ "fmtKt": [
+  [
+   0,
+   "0.00"
+  ],
+  [
+   0.001,
+   "0.001"
+  ],
+  [
+   0.0123,
+   "0.012"
+  ],
+  [
+   0.04,
+   "0.04"
+  ],
+  [
+   0.05,
+   "0.05"
+  ],
+  [
+   0.099,
+   "0.099"
+  ],
+  [
+   0.1,
+   "0.1"
+  ],
+  [
+   0.105,
+   "0.1"
+  ],
+  [
+   0.25,
+   "0.25"
+  ],
+  [
+   0.5,
+   "0.5"
+  ],
+  [
+   0.999,
+   "1.0"
+  ],
+  [
+   1,
+   "1"
+  ],
+  [
+   1.04,
+   "1"
+  ],
+  [
+   1.05,
+   "1.1"
+  ],
+  [
+   2.5,
+   "2.5"
+  ],
+  [
+   9.99,
+   "10"
+  ],
+  [
+   10,
+   "10"
+  ],
+  [
+   14.6,
+   "15"
+  ],
+  [
+   440,
+   "440"
+  ],
+  [
+   999.5,
+   "1,000"
+  ],
+  [
+   12000,
+   "12,000"
+  ],
+  [
+   123456,
+   "123,456"
+  ]
+ ],
+ "fmtEvery": [
+  [
+   "0",
+   "none"
+  ],
+  [
+   "-1",
+   "none"
+  ],
+  [
+   "NaN",
+   "none"
+  ],
+  [
+   "Infinity",
+   "none"
+  ],
+  [
+   "0.000001",
+   "every 1,000,000 years"
+  ],
+  [
+   "0.0001",
+   "every 10,000 years"
+  ],
+  [
+   "0.0123",
+   "every 81 years"
+  ],
+  [
+   "0.5",
+   "every 2 years"
+  ],
+  [
+   "0.99",
+   "every year"
+  ],
+  [
+   "1",
+   "every year"
+  ],
+  [
+   "1.5",
+   "every 8 months"
+  ],
+  [
+   "4",
+   "every 13 weeks"
+  ],
+  [
+   "12",
+   "every 4 weeks"
+  ],
+  [
+   "26",
+   "every 2 weeks"
+  ],
+  [
+   "52",
+   "every 7 days"
+  ],
+  [
+   "200",
+   "every 2 days"
+  ],
+  [
+   "365.25",
+   "every day"
+  ],
+  [
+   "400",
+   "1.1 a day"
+  ],
+  [
+   "3000",
+   "8.2 a day"
+  ],
+  [
+   "100000",
+   "274 a day"
+  ]
+ ],
+ "fmtDate": [
+  [
+   "1988-04-15 03:03:10",
+   "15 Apr 1988, 03:03 UTC"
+  ],
+  [
+   "2013-02-15 03:20:33",
+   "15 Feb 2013, 03:20 UTC"
+  ],
+  [
+   "2026-10-04 03:14:45",
+   "4 Oct 2026, 03:14 UTC"
+  ]
+ ],
+ "fmtDay": [
+  [
+   "1988-04-15 03:03:10",
+   "15 Apr 1988"
+  ],
+  [
+   "2026-10-04 03:14:45",
+   "4 Oct 2026"
+  ]
+ ],
+ "fmtYM": [
+  [
+   1988,
+   "Jan 1988"
+  ],
+  [
+   1988.29,
+   "Apr 1988"
+  ],
+  [
+   1994.999,
+   "Dec 1994"
+  ],
+  [
+   2013.12,
+   "Feb 2013"
+  ],
+  [
+   2026.76,
+   "Oct 2026"
+  ],
+  [
+   2027,
+   "Jan 2027"
+  ]
+ ],
+ "fmtLL": [
+  [
+   0,
+   0,
+   "0.0°N, 0.0°E"
+  ],
+  [
+   54.8,
+   61.1,
+   "54.8°N, 61.1°E"
+  ],
+  [
+   -41.8,
+   -173.1,
+   "41.8°S, 173.1°W"
+  ],
+  [
+   -0.04,
+   179.96,
+   "0.0°S, 180.0°E"
+  ]
+ ],
+ "wLink": [
+  [
+   "Chelyabinsk_meteor",
+   "<a href=\"https://en.wikipedia.org/wiki/Chelyabinsk_meteor\" target=\"_blank\" rel=\"noopener\">Wikipedia: Chelyabinsk meteor ↗</a>"
+  ],
+  [
+   "Bodaybo#Vitim_event",
+   "<a href=\"https://en.wikipedia.org/wiki/Bodaybo#Vitim_event\" target=\"_blank\" rel=\"noopener\">Wikipedia: Vitim event ↗</a>"
+  ],
+  [
+   [
+    "de",
+    "Flensburg_(Meteorit)"
+   ],
+   "<a href=\"https://de.wikipedia.org/wiki/Flensburg_(Meteorit)\" target=\"_blank\" rel=\"noopener\" hreflang=\"de\">Wikipedia [de]: Flensburg (Meteorit) ↗</a>"
+  ],
+  [
+   "Morávka_meteorite",
+   "<a href=\"https://en.wikipedia.org/wiki/Mor%C3%A1vka_meteorite\" target=\"_blank\" rel=\"noopener\">Wikipedia: Morávka meteorite ↗</a>"
+  ]
+ ]
+}

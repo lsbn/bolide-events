@@ -1,0 +1,1 @@
+Rates are the shown events divided by the length of the time window: 38 years (Apr 1988 to Oct 2026). The fitted line is a power law matched to the 205 shown events of 0.5 kt or more: about 2.9 E−0.90 a year, against Brown et al.’s 3.7 E−0.90.

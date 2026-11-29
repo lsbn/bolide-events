@@ -1,0 +1,12 @@
+{
+  "name": "bolide-events",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "golden": "node tools/golden.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

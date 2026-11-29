@@ -1,0 +1,11 @@
+At least	Events shown	Observed	Fitted line	Brown et al. 2002
+0.1 kt	745	every 3 weeks	–	every 12 days
+0.3 kt	344	every 6 weeks	–	every 5 weeks
+1 kt	116	every 4 months	every 4 months	every 14 weeks
+3 kt	44	every 10 months	every 11 months	every 9 months
+10 kt	12	every 3.2 years	every 2.7 years	every 2.1 years
+30 kt	4	every 9.6 years	every 7.4 years	every 5.8 years
+100 kt	1	every 38 years	every 22 years	every 17 years
+440 kt	1	every 38 years	every 82 years	every 65 years
+1,000 kt	0	–	every 170 years	every 140 years
+12,000 kt	0	–	every 1,600 years	every 1,300 years

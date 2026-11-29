@@ -53,3 +53,21 @@ If one of them fails, the page falls back where it can: system fonts, the flat m
 - **Download button:** it uses the host's downloads API (`window.claude.use('downloads')`). Elsewhere that API doesn't exist, so the button stays hidden.
 - **Data refresh:** it still works the two-step way (open the NASA link, then paste or upload the JSON). A refreshed dataset is kept in the browser's `localStorage`.
 - **Wikipedia links:** the list is static and lives near the top of `src/app.js` (the `NOTABLE` table). An entry can point to a page section, for example `Bodaybo#Vitim_event`.
+
+## Reference tests
+
+These pin down the current page before the Vite + React port (see `docs/react-port-plan.md`).
+
+```
+npm install
+npx playwright install chromium
+npm run test:e2e                         # Playwright scenes against tests/reference/bolide-events.html
+TARGET=dist/bolide-events.html npm run test:e2e   # the same scenes against another build
+npm run golden                           # rewrite tests/golden/*.json from src/app.js
+```
+
+- `tests/reference/` is a frozen copy of the built page, with its CDN files in `vendor/` (Latin font subsets only). The tests serve everything from disk and fail on any other request.
+- `tests/e2e/__snapshots__/` holds the screenshots, ARIA snapshots and text readouts recorded from the reference. Every scene runs with a fixed clock (29 Nov 2026, UTC) and an empty `localStorage`, in Chromium only. Fonts render differently on each OS, so the screenshots were recorded on macOS.
+- `tests/golden/` holds outputs of the pure maths (sun position, projection, orbits, frequency fit, formatting, slider domains, `parseApi`), produced by `tools/golden.mjs` running sections of `src/app.js` in `node:vm`.
+- `tests/fixtures/fireball-api.json` is a NASA API response saved on 29 Nov 2026.
+

@@ -1,0 +1,402 @@
+[
+ {
+  "name": "all",
+  "filter": {
+   "kmin": "-Infinity",
+   "kmax": "Infinity",
+   "tmin": "-Infinity",
+   "tmax": "Infinity"
+  },
+  "n": 887,
+  "span": 38.46930212812549,
+  "a": 1988.2872327843554,
+  "b": 2026.756534912481,
+  "fit": {
+   "Emin": 0.5,
+   "n": 205,
+   "b": 0.8959125093714871
+  },
+  "table": [
+   {
+    "E": 0.1,
+    "count": 745,
+    "observed": "every 3 weeks",
+    "fitted": null,
+    "brown": "every 12 days",
+    "fitRate": 22.53489421826236
+   },
+   {
+    "E": 0.3,
+    "count": 344,
+    "observed": "every 6 weeks",
+    "fitted": null,
+    "brown": "every 5 weeks",
+    "fitRate": 8.421639040110051
+   },
+   {
+    "E": 1,
+    "count": 116,
+    "observed": "every 4 months",
+    "fitted": "every 4 months",
+    "brown": "every 14 weeks",
+    "fitRate": 2.863802173795524
+   },
+   {
+    "E": 3,
+    "count": 44,
+    "observed": "every 10 months",
+    "fitted": "every 11 months",
+    "brown": "every 9 months",
+    "fitRate": 1.0702472333082074
+   },
+   {
+    "E": 10,
+    "count": 12,
+    "observed": "every 3.2 years",
+    "fitted": "every 2.7 years",
+    "brown": "every 2.1 years",
+    "fitRate": 0.36394059857576583
+   },
+   {
+    "E": 30,
+    "count": 4,
+    "observed": "every 9.6 years",
+    "fitted": "every 7.4 years",
+    "brown": "every 5.8 years",
+    "fitRate": 0.13601023921216465
+   },
+   {
+    "E": 100,
+    "count": 1,
+    "observed": "every 38 years",
+    "fitted": "every 22 years",
+    "brown": "every 17 years",
+    "fitRate": 0.0462506665102992
+   },
+   {
+    "E": 440,
+    "count": 1,
+    "observed": "every 38 years",
+    "fitted": "every 82 years",
+    "brown": "every 65 years",
+    "fitRate": 0.01226424149480038
+   },
+   {
+    "E": 1000,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 170 years",
+    "brown": "every 140 years",
+    "fitRate": 0.005877673886942256
+   },
+   {
+    "E": 12000,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 1,600 years",
+    "brown": "every 1,300 years",
+    "fitRate": 0.0006343858801123475
+   }
+  ]
+ },
+ {
+  "name": "1994-2013",
+  "filter": {
+   "kmin": "-Infinity",
+   "kmax": "Infinity",
+   "tmin": 1994,
+   "tmax": 2014
+  },
+  "n": 426,
+  "span": 20,
+  "a": 1994,
+  "b": 2014,
+  "fit": {
+   "Emin": 0.5,
+   "n": 119,
+   "b": 0.8823162189542053
+  },
+  "table": [
+   {
+    "E": 0.1,
+    "count": 366,
+    "observed": "every 3 weeks",
+    "fitted": null,
+    "brown": "every 12 days",
+    "fitRate": 24.61668322848652
+   },
+   {
+    "E": 0.3,
+    "count": 195,
+    "observed": "every 5 weeks",
+    "fitted": null,
+    "brown": "every 5 weeks",
+    "fitRate": 9.338082696899752
+   },
+   {
+    "E": 1,
+    "count": 63,
+    "observed": "every 17 weeks",
+    "fitted": "every 16 weeks",
+    "brown": "every 14 weeks",
+    "fitRate": 3.227849803425858
+   },
+   {
+    "E": 3,
+    "count": 27,
+    "observed": "every 9 months",
+    "fitted": "every 10 months",
+    "brown": "every 9 months",
+    "fitRate": 1.2244512438085857
+   },
+   {
+    "E": 10,
+    "count": 8,
+    "observed": "every 2.5 years",
+    "fitted": "every 2.4 years",
+    "brown": "every 2.1 years",
+    "fitRate": 0.42325012905960563
+   },
+   {
+    "E": 30,
+    "count": 3,
+    "observed": "every 6.7 years",
+    "fitted": "every 6.2 years",
+    "brown": "every 5.8 years",
+    "fitRate": 0.16055553341395815
+   },
+   {
+    "E": 100,
+    "count": 1,
+    "observed": "every 20 years",
+    "fitted": "every 18 years",
+    "brown": "every 17 years",
+    "fitRate": 0.05549845335394572
+   },
+   {
+    "E": 440,
+    "count": 1,
+    "observed": "every 20 years",
+    "fitted": "every 67 years",
+    "brown": "every 65 years",
+    "fitRate": 0.01501592697811685
+   },
+   {
+    "E": 1000,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 140 years",
+    "brown": "every 140 years",
+    "fitRate": 0.007277205872384569
+   },
+   {
+    "E": 12000,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 1,200 years",
+    "brown": "every 1,300 years",
+    "fitRate": 0.0008124292382964795
+   }
+  ]
+ },
+ {
+  "name": "10 kt and up",
+  "filter": {
+   "kmin": 10,
+   "kmax": "Infinity",
+   "tmin": "-Infinity",
+   "tmax": "Infinity"
+  },
+  "n": 12,
+  "span": 38.46930212812549,
+  "a": 1988.2872327843554,
+  "b": 2026.756534912481,
+  "fit": {
+   "Emin": 10,
+   "n": 12,
+   "b": 1.0313501970480543
+  },
+  "table": [
+   {
+    "E": 0.1,
+    "count": 12,
+    "observed": "every 3.2 years",
+    "fitted": null,
+    "brown": "every 12 days",
+    "fitRate": 36.03855193773408
+   },
+   {
+    "E": 0.3,
+    "count": 12,
+    "observed": "every 3.2 years",
+    "fitted": null,
+    "brown": "every 5 weeks",
+    "fitRate": 11.60615141819189
+   },
+   {
+    "E": 1,
+    "count": 12,
+    "observed": "every 3.2 years",
+    "fitted": null,
+    "brown": "every 14 weeks",
+    "fitRate": 3.3528732447837926
+   },
+   {
+    "E": 3,
+    "count": 12,
+    "observed": "every 3.2 years",
+    "fitted": null,
+    "brown": "every 9 months",
+    "fitRate": 1.0797868524850551
+   },
+   {
+    "E": 10,
+    "count": 12,
+    "observed": "every 3.2 years",
+    "fitted": "every 3.2 years",
+    "brown": "every 2.1 years",
+    "fitRate": 0.31193703384669974
+   },
+   {
+    "E": 30,
+    "count": 4,
+    "observed": "every 9.6 years",
+    "fitted": "every 10 years",
+    "brown": "every 5.8 years",
+    "fitRate": 0.10045876576899103
+   },
+   {
+    "E": 100,
+    "count": 1,
+    "observed": "every 38 years",
+    "fitted": "every 34 years",
+    "brown": "every 17 years",
+    "fitRate": 0.029021291883448968
+   },
+   {
+    "E": 440,
+    "count": 1,
+    "observed": "every 38 years",
+    "fitted": "every 160 years",
+    "brown": "every 65 years",
+    "fitRate": 0.0062963911015619
+   },
+   {
+    "E": 1000,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 370 years",
+    "brown": "every 140 years",
+    "fitRate": 0.0027000172829695314
+   },
+   {
+    "E": 12000,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 4,800 years",
+    "brown": "every 1,300 years",
+    "fitRate": 0.00020813865957380195
+   }
+  ]
+ },
+ {
+  "name": "under 1 kt",
+  "filter": {
+   "kmin": "-Infinity",
+   "kmax": 1,
+   "tmin": "-Infinity",
+   "tmax": "Infinity"
+  },
+  "n": 771,
+  "span": 38.46930212812549,
+  "a": 1988.2872327843554,
+  "b": 2026.756534912481,
+  "fit": {
+   "Emin": 0.5,
+   "n": 89,
+   "b": 3.5585839080506148
+  },
+  "table": [
+   {
+    "E": 0.1,
+    "count": 629,
+    "observed": "every 3 weeks",
+    "fitted": null,
+    "brown": "every 12 days",
+    "fitRate": 710.5900278065366
+   },
+   {
+    "E": 0.3,
+    "count": 228,
+    "observed": "every 9 weeks",
+    "fitted": null,
+    "brown": "every 5 weeks",
+    "fitRate": 14.247645120599707
+   },
+   {
+    "E": 1,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 5.1 years",
+    "brown": "every 14 weeks",
+    "fitRate": 0.19635194173774587
+   },
+   {
+    "E": 3,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 250 years",
+    "brown": "every 9 months",
+    "fitRate": 0.003936943490827775
+   },
+   {
+    "E": 10,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 18,000 years",
+    "brown": "every 2.1 years",
+    "fitRate": 0.00005425643974091875
+   },
+   {
+    "E": 30,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 920,000 years",
+    "brown": "every 5.8 years",
+    "fitRate": 0.000001087865673153346
+   },
+   {
+    "E": 100,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 67,000,000 years",
+    "brown": "every 17 years",
+    "fitRate": 1.4992269632310197e-8
+   },
+   {
+    "E": 440,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 13,000,000,000 years",
+    "brown": "every 65 years",
+    "fitRate": 7.69284609920784e-11
+   },
+   {
+    "E": 1000,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 240,000,000,000 years",
+    "brown": "every 140 years",
+    "fitRate": 4.1426999228328725e-12
+   },
+   {
+    "E": 12000,
+    "count": 0,
+    "observed": "none",
+    "fitted": "every 1,700,000,000,000,000 years",
+    "brown": "every 1,300 years",
+    "fitRate": 5.983102736020689e-16
+   }
+  ]
+ }
+]
